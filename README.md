@@ -1,36 +1,13 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js exercises
 
-## Getting Started
+Run npm ci, copy .env.example to .env.local and set EMPLOYEE_PASSWORD for employee@example.com. Start with npm run dev. For production use npm run build followed by npm run start. Open / for the exercise links.
 
-First, run the development server:
+The app folder defines routes and the shared layout. Components holds reusable UI, services handles data and types describes its shape. Public contains the travel photos. The @/ alias in tsconfig.json starts at the project root. next.config.ts enables Cache Components and partial prefetching. package.json lists scripts and dependencies.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The server renders the date. The counter needs "use client" for browser clicks and React state. Static university information is built once. The server timestamp is generated for each request.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Promise.all starts the posts and comments requests together. Sequential fetching waits for the first response before starting the second. JSONPlaceholder simulates writes and reuses IDs, so new posts use negative IDs locally. Reloading restores the original list.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Try /books?state=empty, /books?state=error and /books/999. Compare /fresh-data with /cached-data using full reloads. Fresh data is fetched on every request. After 60 seconds the next request can receive the cached value while Next.js refreshes it in the background.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Authentication checks the login credentials. Authorization checks the session before returning dashboard data because anyone can request the URL directly. This mock uses one server process and loses sessions on restart. The HTTP-only cookie holds a random session ID. NEXT_PUBLIC_API_URL is visible in browser code. EMPLOYEE_PASSWORD stays on the server.
